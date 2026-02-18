@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Shadow & Light Personality</title>
+
+    <!-- Font Bubblegum -->
+    <link href="https://fonts.googleapis.com/css2?family=Bubblegum+Sans&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Bubblegum Sans', cursive;
+            background: linear-gradient(to bottom right, #cfefff, #a7ddff);
+            text-align: center;
+            padding: 40px;
+            color: #333;
+        }
+
+        h1 {
+            font-size: 38px;
+        }
+
+        #quiz {
+            margin-top: 30px;
+        }
+
+        button {
+            background-color: white;
+            border: none;
+            padding: 12px 25px;
+            margin: 10px;
+            border-radius: 20px;
+            font-size: 18px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-family: 'Bubblegum Sans', cursive;
+        }
+
+        button:hover {
+            transform: scale(1.1);
+            background-color: #e0f7ff;
+        }
+
+        .fade {
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* RESULT BOX */
+        .result-box {
+            background: rgba(255, 255, 255, 0.3);
+            padding: 25px;
+            border-radius: 25px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 0 25px rgba(255,255,255,0.6);
+            margin-top: 20px;
+        }
+
+        .emoji {
+            font-size: 30px;
+            margin: 15px 0;
+            animation: sparkle 1.5s infinite alternate;
+        }
+
+        @keyframes sparkle {
+            from { transform: scale(1); }
+            to { transform: scale(1.2); }
+        }
+
+        /* FLASHCARD */
+        .flashcard {
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 20px;
+            background: rgba(255,255,255,0.5);
+            box-shadow: 0 0 15px rgba(255,255,255,0.8);
+            animation: popUp 0.6s ease;
+        }
+
+        .flashcard p {
+            font-style: italic;
+            font-size: 18px;
+        }
+
+        @keyframes popUp {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh);
+                opacity: 0;
+            }
+        }
+.energy-bar {
+    background: #ffffff80;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 10px 0;
+}
+
+.energy-fill {
+    height: 18px;
+    border-radius: 20px;
+}
+
+.light {
+    background: linear-gradient(to right, #ffeaa7, #81ecec);
+}
+
+.shadow {
+    background: linear-gradient(to right, #a29bfe, #6c5ce7);
+}
+
+    </style>
+</head>
+
+<body>
+
+    <h1>🌗 Shadow & Light Energy Quiz 🩵</h1>
+    <div id="quiz"></div>
+
+<script>
+
+let currentQuestion = 0;
+let lightScore = 0;
+let shadowScore = 0;
+
+const questions = [
+    {
+        question: "When someone misunderstands you, you:",
+        light: "Explain calmly and clearly 🌤",
+        shadow: "Keep it inside and replay it 🌑"
+    },
+    {
+        question: "When facing a big opportunity, you:",
+        light: "Take the risk confidently ✨",
+        shadow: "Doubt if you're good enough 🌙"
+    },
+    {
+        question: "When you're overwhelmed, you:",
+        light: "Make a plan and organize 🌸",
+        shadow: "Shut down quietly 🖤"
+    },
+    {
+        question: "In friendships, you:",
+        light: "Support others openly 💖",
+        shadow: "Hide your struggles 🌑"
+    },
+    {
+        question: "When you're alone at night, you:",
+        light: "Reflect on how you've grown 🌟",
+        shadow: "Overthink past mistakes 🌒"
+    },
+    {
+        question: "When someone succeeds, you:",
+        light: "Feel inspired 🌈",
+        shadow: "Compare yourself silently 🌫"
+    },
+    {
+        question: "If someone hurts you, you:",
+        light: "Talk it out maturely 🤍",
+        shadow: "Distance yourself slowly 🌑"
+    },
+    {
+        question: "When making decisions, you:",
+        light: "Trust your intuition ✨",
+        shadow: "Think of every worst-case scenario 🌙"
+    },
+    {
+        question: "Your biggest strength is:",
+        light: "Optimism and warmth ☀",
+        shadow: "Depth and perception 🌌"
+    },
+    {
+        question: "When stressed, you:",
+        light: "Seek healthy distractions 🌸",
+        shadow: "Disappear for a while 🌑"
+    },
+    {
+        question: "In group situations, you:",
+        light: "Bring positive energy 🎀",
+        shadow: "Observe quietly 🔮"
+    },
+    {
+        question: "When things don't go your way, you:",
+        light: "Adapt and move forward 🌤",
+        shadow: "Replay everything in your mind 🌫"
+    },
+    {
+        question: "Your mind feels like:",
+        light: "A sunrise full of ideas 🌅",
+        shadow: "A galaxy full of thoughts 🌌"
+    },
+    {
+        question: "When someone compliments you, you:",
+        light: "Accept it happily 💕",
+        shadow: "Question if you deserve it 🌙"
+    },
+    {
+        question: "Deep down, you value:",
+        light: "Peace and connection 🤍",
+        shadow: "Meaning and intensity 🌑"
+    }
+];
+const lightResults = [
+    "You radiate warmth and calm energy.\nPeople feel safe around you.",
+    "Your presence feels like morning sunlight.\nSoft but powerful.",
+    "You are clarity in chaos.\nA gentle kind of strength."
+];
+
+const shadowResults = [
+    "You are emotionally deep and observant.\nYou see what others miss.",
+    "Your mind is layered and powerful.\nSilence is your strength.",
+    "You hold storms inside,\nbut you walk with quiet control."
+];
+
+const balancedResults = [
+    "You balance light and shadow beautifully.\nRare emotional harmony.",
+    "You know when to shine\nand when to reflect.",
+    "You are both fire and moonlight."
+];
+
+const quotes = [
+    "You are allowed to be both a masterpiece and a work in progress.",
+    "Your depth is not darkness. It is dimension.",
+    "Softness is strength in disguise.",
+    "Even the moon has phases.",
+    "Your energy speaks before you do.",
+    "Growth feels uncomfortable because it is real."
+];
+
+function showQuestion() {
+    let q = questions[currentQuestion];
+
+    document.getElementById("quiz").innerHTML = `
+        <div class="fade">
+            <h2>${q.question}</h2>
+            <button onclick="answer('light')">${q.light}</button>
+            <button onclick="answer('shadow')">${q.shadow}</button>
+        </div>
+    `;
+}
+
+function answer(choice) {
+    if (choice === "light") {
+        lightScore++;
+    } else {
+        shadowScore++;
+    }
+
+    currentQuestion++;
+
+    if (currentQuestion < questions.length) {
+        showQuestion();
+    } else {
+        showResult();
+    }
+}
+
+function showResult() {
+    let resultText = "";
+    let emoji = "";
+    let randomIndex;
+
+    if (lightScore > shadowScore) {
+        randomIndex = Math.floor(Math.random() * lightResults.length);
+        resultText = lightResults[randomIndex];
+        emoji = "✨🌸💖";
+    } else if (shadowScore > lightScore) {
+        randomIndex = Math.floor(Math.random() * shadowResults.length);
+        resultText = shadowResults[randomIndex];
+        emoji = "🌌🖤🔮";
+    } else {
+        randomIndex = Math.floor(Math.random() * balancedResults.length);
+        resultText = balancedResults[randomIndex];
+        emoji = "🌗🌈✨";
+    }
+
+    document.getElementById("quiz").innerHTML = `
+        <div class="fade result-box">
+            <h2>✨ Your Energy Reveal ✨</h2>
+            <p style="white-space: pre-line;">${resultText}</p>
+            <div class="emoji">${emoji}</div>
+            <div id="flashcard"></div>
+            <button onclick="restartQuiz()">Play Again 💕</button>
+        </div>
+    `;
+
+    showFlashcard();
+    launchConfetti();
+}
+
+function showFlashcard() {
+    let randomQuote = quotes[Math.floor(Math.random() * quotes.length)];
+
+    document.getElementById("flashcard").innerHTML = `
+        <div class="flashcard">
+            <p>"${randomQuote}"</p>
+        </div>
+    `;
+}
+
+function launchConfetti() {
+    for (let i = 0; i < 25; i++) {
+        let confetti = document.createElement("div");
+        confetti.innerHTML = "✨";
+        confetti.style.position = "fixed";
+        confetti.style.left = Math.random() * 100 + "vw";
+        confetti.style.top = "-20px";
+        confetti.style.fontSize = "20px";
+        confetti.style.animation = "fall 3s linear forwards";
+        document.body.appendChild(confetti);
+
+        setTimeout(() => {
+            confetti.remove();
+        }, 3000);
+    }
+}
+
+function restartQuiz() {
+    currentQuestion = 0;
+    lightScore = 0;
+    shadowScore = 0;
+    showQuestion();
+}
+
+showQuestion();
+
+</script>
+
+</body>
+</html>
